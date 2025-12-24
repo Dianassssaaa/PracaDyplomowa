@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.autorent">
+
+    <application
+        android:name=".AutoRentApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AutoRent">
+
+        <!-- Экраны приложения -->
+
+        <!-- ВАЖНО: singleTop, чтобы onNewIntent() вызывался и даты стирались -->
+        <activity
+            android:name=".MainPageActivity"
+            android:launchMode="singleTop"
+            android:exported="false" />
+
+        <activity
+            android:name=".CreateActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".LogInActivity"
+            android:exported="false" />
+
+        <!-- Стартовый экран -->
+        <activity
+            android:name=".StartActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- AndroidManifest.xml внутри <application> -->
+        <activity
+            android:name=".AccountActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".CategoryCarsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".FavoritesActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".SearchActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".CarInfoActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".BookingActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ChangePasswordActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".BookingHistoryActivity"
+            android:exported="false" />
+    </application>
+</manifest>

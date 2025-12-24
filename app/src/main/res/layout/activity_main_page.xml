@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/app_bg"
+    tools:context=".MainPageActivity">
+
+    <!-- Заголовок блока категорий -->
+    <TextView
+        android:id="@+id/tvCategoriesTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="80dp"
+        android:fontFamily="@font/montserrat_bold"
+        android:text="Categories"
+        android:textColor="@color/grey"
+        android:textSize="24sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Ряд категорий (как табы) -->
+    <HorizontalScrollView
+        android:id="@+id/categoriesScroll"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:overScrollMode="never"
+        android:scrollbars="none"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvCategoriesTitle">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <!-- Активная категория (All) -->
+            <TextView
+                android:id="@+id/chipAll"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:gravity="center"
+                android:paddingHorizontal="18dp"
+                android:fontFamily="@font/montserrat_medium"
+                android:text="All"
+                android:textSize="14sp"
+                android:textColor="@android:color/black"
+                android:background="@drawable/bg_category_chip_unselected" />
+
+            <!-- Остальные категории (неактивные) -->
+            <TextView
+                android:id="@+id/chipEconomy"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginStart="8dp"
+                android:gravity="center"
+                android:paddingHorizontal="18dp"
+                android:fontFamily="@font/montserrat_medium"
+                android:text="Economy"
+                android:textSize="14sp"
+                android:textColor="@color/grey"
+                android:background="@drawable/bg_category_chip_unselected" />
+
+            <TextView
+                android:id="@+id/chipSedan"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginStart="8dp"
+                android:gravity="center"
+                android:paddingHorizontal="18dp"
+                android:fontFamily="@font/montserrat_medium"
+                android:text="Sedan"
+                android:textSize="14sp"
+                android:textColor="@color/grey"
+                android:background="@drawable/bg_category_chip_unselected" />
+
+            <TextView
+                android:id="@+id/chipCrossover"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginStart="8dp"
+                android:gravity="center"
+                android:paddingHorizontal="18dp"
+                android:fontFamily="@font/montserrat_medium"
+                android:text="Crossover"
+                android:textSize="14sp"
+                android:textColor="@color/grey"
+                android:background="@drawable/bg_category_chip_unselected" />
+
+            <TextView
+                android:id="@+id/chipPremium"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginStart="8dp"
+                android:gravity="center"
+                android:paddingHorizontal="18dp"
+                android:fontFamily="@font/montserrat_medium"
+                android:text="Premium"
+                android:textSize="14sp"
+                android:textColor="@color/grey"
+                android:background="@drawable/bg_category_chip_unselected" />
+
+            <TextView
+                android:id="@+id/chipSport"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginStart="8dp"
+                android:gravity="center"
+                android:paddingHorizontal="18dp"
+                android:fontFamily="@font/montserrat_medium"
+                android:text="Sport"
+                android:textSize="14sp"
+                android:textColor="@color/grey"
+                android:background="@drawable/bg_category_chip_unselected" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Заголовок популярных машин -->
+    <TextView
+        android:id="@+id/recom_car"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="40dp"
+        android:fontFamily="@font/montserrat_bold"
+        android:text="Popular cars"
+        android:textColor="@color/grey"
+        android:textSize="24sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/categoriesScroll" />
+
+    <!-- Список популярных машин -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvPopular"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingTop="12dp"
+        android:paddingBottom="16dp"
+        app:layout_constraintTop_toBottomOf="@id/recom_car"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottomNav" />
+
+    <!-- Нижнее меню в виде “пилюли” -->
+    <LinearLayout
+        android:id="@+id/bottomNav"
+        android:layout_width="387dp"
+        android:layout_height="80dp"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="20dp"
+        android:background="@drawable/bg_bottom_nav"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="6dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- Home (АКТИВНЫЙ) -->
+
+        <!-- Search -->
+        <FrameLayout
+            android:id="@+id/navHome"
+            android:layout_width="0dp"
+            android:layout_height="70dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_bottom_nav_item_selected"
+            android:foreground="?attr/selectableItemBackgroundBorderless">
+
+            <ImageView
+                android:id="@+id/home_ic"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/app_name"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_home"
+                android:tint="@android:color/black" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/navCars"
+            android:layout_width="0dp"
+            android:layout_height="70dp"
+            android:layout_weight="1"
+            android:foreground="?attr/selectableItemBackgroundBorderless">
+
+            <ImageView
+                android:id="@+id/car_ic"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/app_name"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_loupe"
+                android:tint="@color/bottom_nav_icon_inactive" />
+        </FrameLayout>
+
+        <!-- Favorites -->
+        <FrameLayout
+            android:id="@+id/navFavorites"
+            android:layout_width="0dp"
+            android:layout_height="70dp"
+            android:layout_weight="1"
+            android:foreground="?attr/selectableItemBackgroundBorderless">
+
+            <ImageView
+                android:id="@+id/heart_ic"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/app_name"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_heart"
+                android:tint="@color/bottom_nav_icon_inactive" />
+        </FrameLayout>
+
+        <!-- Rentals / Messages -->
+        <FrameLayout
+            android:id="@+id/navRentals"
+            android:layout_width="0dp"
+            android:layout_height="70dp"
+            android:layout_weight="1"
+            android:foreground="?attr/selectableItemBackgroundBorderless">
+
+            <ImageView
+                android:id="@+id/communication_ic"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/app_name"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_booking"
+                android:tint="@color/bottom_nav_icon_inactive" />
+        </FrameLayout>
+
+        <!-- Account -->
+        <FrameLayout
+            android:id="@+id/navAccount"
+            android:layout_width="0dp"
+            android:layout_height="70dp"
+            android:layout_weight="1"
+            android:foreground="?attr/selectableItemBackgroundBorderless">
+
+            <ImageView
+                android:id="@+id/acc_ic"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/app_name"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_user"
+                android:tint="@color/bottom_nav_icon_inactive" />
+        </FrameLayout>
+
+    </LinearLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

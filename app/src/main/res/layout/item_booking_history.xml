@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginBottom="12dp"
+    app:cardCornerRadius="24dp"
+    app:cardBackgroundColor="#F8F8F8"
+    app:cardElevation="0dp"
+    app:strokeWidth="0dp"
+    app:strokeColor="@android:color/transparent">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <!-- Фото машины -->
+        <ImageView
+            android:id="@+id/ivHistoryCarPhoto"
+            android:layout_width="0dp"
+            android:layout_height="140dp"
+            android:adjustViewBounds="true"
+            android:scaleType="centerInside"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:src="@drawable/car_jaguar" />
+
+        <!-- Название -->
+        <TextView
+            android:id="@+id/tvHistoryCarName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/montserrat_bold"
+            android:textColor="#222633"
+            android:textSize="16sp"
+            app:layout_constraintTop_toBottomOf="@id/ivHistoryCarPhoto"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/tvHistoryCarPrice"
+            app:layout_constraintHorizontal_bias="0"
+            tools:text="Jaguar F-Type" />
+
+        <!-- Цена за день -->
+        <TextView
+            android:id="@+id/tvHistoryCarPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="#222633"
+            android:fontFamily="@font/montserrat_bold"
+            android:textSize="14sp"
+            app:layout_constraintTop_toBottomOf="@id/ivHistoryCarPhoto"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="$150/day" />
+
+        <!-- Даты брони -->
+        <TextView
+            android:id="@+id/tvHistoryDates"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="#9196A4"
+            android:textSize="13sp"
+            app:layout_constraintTop_toBottomOf="@id/tvHistoryCarName"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="12/03/2025 – 15/03/2025" />
+
+        <!-- Крупная зона клика по корзине -->
+        <FrameLayout
+            android:id="@+id/btnHistoryDelete"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <ImageView
+                android:id="@+id/ivHistoryDelete"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_delete"
+                android:contentDescription="@null"
+                tools:ignore="ContentDescription" />
+        </FrameLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

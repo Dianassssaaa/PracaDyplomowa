@@ -1,0 +1,43 @@
+<resources>
+
+    <!-- Главная тема приложения -->
+    <style name="Theme.AutoRent" parent="Theme.Material3.DayNight.NoActionBar">
+
+        <!-- Основной цвет -->
+        <item name="colorPrimary">@color/blue</item>
+
+        <!-- Фон всего окна -->
+        <item name="android:windowBackground">@color/app_bg</item>
+
+        <!-- Системные бары: делаем того же цвета, что фон -->
+        <item name="android:statusBarColor">@color/app_bg</item>
+        <item name="android:navigationBarColor">@color/app_bg</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+
+        <!-- Фон светлый → иконки делаем тёмными -->
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+
+        <!-- УБИРАЕМ МИГАНИЕ ПРИ ПЕРЕХОДАХ -->
+        <item name="android:windowDisablePreview">true</item>
+
+        <!-- Анимации между Activity -->
+        <item name="android:windowAnimationStyle">@style/AppWindowAnimation</item>
+    </style>
+
+    <!-- 🔹 Глобальные плавные fade-анимации -->
+    <style name="AppWindowAnimation">
+        <item name="android:activityOpenEnterAnimation">@anim/fade_in</item>
+        <item name="android:activityOpenExitAnimation">@anim/fade_out</item>
+        <item name="android:activityCloseEnterAnimation">@anim/fade_in</item>
+        <item name="android:activityCloseExitAnimation">@anim/fade_out</item>
+    </style>
+
+    <!-- Оверлей для MaterialDatePicker -->
+    <style name="ThemeOverlay_AutoRent_DatePicker" parent="ThemeOverlay.Material3.MaterialCalendar">
+        <item name="colorPrimary">@color/blue</item>
+        <item name="colorSecondary">@color/blue</item>
+        <item name="colorTertiary">@color/blue</item>
+    </style>
+
+</resources>
