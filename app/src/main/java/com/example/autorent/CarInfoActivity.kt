@@ -57,17 +57,14 @@ class CarInfoActivity : AppCompatActivity() {
     private lateinit var tvSelectedDates: TextView
     private lateinit var tvTotalPrice: TextView
 
-    // состояние отображаемого месяца
     private val calendar: Calendar = Calendar.getInstance()
     private var displayYear: Int = 0
     private var displayMonth: Int = 0          // 0..11
     private val monthFormat = SimpleDateFormat("MMMM yyyy", Locale.ENGLISH)
 
-    // выбранный диапазон
     private var selectedStartUtc: Long? = null
     private var selectedEndUtc: Long? = null
 
-    // дни текущего месяца в гриде
     private data class DayCell(
         val dateMillis: Long,
         val dayOfMonth: Int,
@@ -76,7 +73,6 @@ class CarInfoActivity : AppCompatActivity() {
 
     private val dayCells = mutableListOf<DayCell>()
 
-    // дни, занятые бронированиями и «заглушками»
     private val unavailableDaysUtc = mutableSetOf<Long>()
 
     private val millisInDay = 24L * 60L * 60L * 1000L
@@ -113,7 +109,6 @@ class CarInfoActivity : AppCompatActivity() {
         tvSelectedDates = findViewById(R.id.tvSelectedDates)
         tvTotalPrice = findViewById(R.id.tvTotalPrice)
 
-        // стартовый месяц = текущий месяц
         calendar.timeInMillis = System.currentTimeMillis()
         displayYear = calendar.get(Calendar.YEAR)
         displayMonth = calendar.get(Calendar.MONTH)
@@ -121,7 +116,6 @@ class CarInfoActivity : AppCompatActivity() {
         setupSlider()
         setupMonthButtons()
 
-        // грузим машину и подписываемся на изменения
         val db = (application as AutoRentApp).db
         val carDao = db.carDao()
 
@@ -133,20 +127,15 @@ class CarInfoActivity : AppCompatActivity() {
                 }
                 currentCar = loadedCar
                 bindCar(loadedCar)
-                // после загрузки машины обновляем календарь
                 refreshMonthBookings()
             }
         }
 
-        // на всякий случай сразу строим пустой календарь (без бронирований)
         buildMonthGrid()
         updateSelectedDatesLabel()
         updateTotalPriceLabel()
     }
 
-    // ---------------------------------------------------------
-    // Привязка данных машины + избранное per-user
-    // ---------------------------------------------------------
     private fun bindCar(car: Car) {
         // карточка
         findViewById<TextView>(R.id.tvTitle).text = car.name
@@ -165,7 +154,6 @@ class CarInfoActivity : AppCompatActivity() {
         val dayPrice = car.pricePerDay.toInt()
         findViewById<TextView>(R.id.tvPrice).text = "${dayPrice}$/day"
 
-        // --- избранное по конкретному пользователю ---
         val ivFav = findViewById<ImageView>(R.id.ivFav)
         val activeColor = ContextCompat.getColor(this, R.color.bottom_nav_icon_active)
         val inactiveColor = ContextCompat.getColor(this, R.color.bottom_nav_icon_inactive)
@@ -173,7 +161,6 @@ class CarInfoActivity : AppCompatActivity() {
         val userId = AuthManager.currentUserId(this)
 
         if (userId == null) {
-            // Не залогинен — показываем пустое сердце и предлагаем логин
             ivFav.setColorFilter(inactiveColor)
             ivFav.setOnClickListener {
                 showAutoRentToast("Please log in to use Favorites")
@@ -182,14 +169,12 @@ class CarInfoActivity : AppCompatActivity() {
             val db = (application as AutoRentApp).db
             val favoriteDao = db.favoriteDao()
 
-            // 1. Узнаём текущее состояние для этого пользователя
             lifecycleScope.launch(Dispatchers.IO) {
                 val isFav = favoriteDao.isFavorite(userId, car.id)
 
                 withContext(Dispatchers.Main) {
                     ivFav.setColorFilter(if (isFav) activeColor else inactiveColor)
 
-                    // 2. Обрабатываем клики по сердцу
                     ivFav.setOnClickListener {
                         lifecycleScope.launch(Dispatchers.IO) {
                             val currentlyFav = favoriteDao.isFavorite(userId, car.id)
@@ -226,16 +211,12 @@ class CarInfoActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvSpecSpeed).text = "220 km/h"
         findViewById<TextView>(R.id.tvSpecSeats).text = "5 seats"
 
-        // начальные значения цены
         updateTotalPriceLabel()
     }
 
-    // ---------------------------------------------------------
-    // Календарь: кнопки << и >>
-    // ---------------------------------------------------------
     private fun setupMonthButtons() {
         btnPrevMonth.setOnClickListener {
-            changeMonth(-1) // можно ходить в прошлое
+            changeMonth(-1)
         }
         btnNextMonth.setOnClickListener {
             changeMonth(+1)
@@ -249,19 +230,13 @@ class CarInfoActivity : AppCompatActivity() {
         displayYear = cal.get(Calendar.YEAR)
         displayMonth = cal.get(Calendar.MONTH)
 
-        // при смене месяца сбрасываем выбор
         selectedStartUtc = null
         selectedEndUtc = null
         updateSelectedDatesLabel()
 
-        // обновляем список занятых дат и перерисовываем сетку
         refreshMonthBookings()
     }
 
-    // ---------------------------------------------------------
-    // Загрузка бронирований для текущего месяца
-    // + ДОБАВЛЕНИЕ СИНТЕТИЧЕСКИХ ЗАГЛУШАЕК
-    // ---------------------------------------------------------
     private fun refreshMonthBookings() {
         if (carId <= 0L) return
 
@@ -271,7 +246,6 @@ class CarInfoActivity : AppCompatActivity() {
         lifecycleScope.launch(Dispatchers.IO) {
             val (fromUtc, toUtc) = getMonthBounds(displayYear, displayMonth)
 
-            // 1) реальные бронирования (из БД, любые пользователи)
             val bookings: List<Booking> =
                 bookingDao.getForCarInRange(carId, fromUtc, toUtc)
 
@@ -285,7 +259,6 @@ class CarInfoActivity : AppCompatActivity() {
                 }
             }
 
-            // 2) синтетические «лишь для визуала» занятые дни
             val fakeDays = generateFakeUnavailableDays(
                 carId = carId,
                 year = displayYear,
@@ -303,12 +276,6 @@ class CarInfoActivity : AppCompatActivity() {
         }
     }
 
-    /**
-     * Генерируем «заглушки» занятых дней для машины.
-     *
-     * Ничего не пишем в базу: это чисто визуальные блокировки,
-     * как будто бронь сделал кто-то другой.
-     */
     private fun generateFakeUnavailableDays(
         carId: Long,
         year: Int,
@@ -323,18 +290,15 @@ class CarInfoActivity : AppCompatActivity() {
 
         val daysInMonth = cal.getActualMaximum(Calendar.DAY_OF_MONTH)
 
-        // Только с декабря 2025 и дальше
         if (year < 2025 || (year == 2025 && month < Calendar.DECEMBER)) {
             return emptySet()
         }
 
-        // Детeрминированный "псевдо-рандом" на основе carId + год + месяц
         val base = (carId * 37L + year * 13L + (month + 1) * 7L).toInt()
 
-        // Кол-во занятых дней от 0 до 5
         var busyCount = base % 6    // 0..5
         if (busyCount < 0) busyCount += 6
-        if (busyCount == 0) return emptySet() // иногда месяц полностью свободный
+        if (busyCount == 0) return emptySet()
 
         val usedDays = mutableSetOf<Int>()
         var k = 0
@@ -393,9 +357,6 @@ class CarInfoActivity : AppCompatActivity() {
         return cal.timeInMillis
     }
 
-    // ---------------------------------------------------------
-    // Построение сетки месяца
-    // ---------------------------------------------------------
     private fun buildMonthGrid() {
         dayCells.clear()
         gridCalendarDays.removeAllViews()
@@ -406,7 +367,6 @@ class CarInfoActivity : AppCompatActivity() {
         tvMonthLabel.text = monthFormat.format(cal.time)
 
         val firstDayOfWeek = cal.get(Calendar.DAY_OF_WEEK) // 1=Sun..7=Sat
-        // хотим, чтобы неделя начиналась с понедельника
         val firstColumnIndex = (firstDayOfWeek + 5) % 7 // Mon->0, Sun->6
 
         val daysInMonth = cal.getActualMaximum(Calendar.DAY_OF_MONTH)
@@ -471,11 +431,7 @@ class CarInfoActivity : AppCompatActivity() {
         return (dp * density).toInt()
     }
 
-    // ---------------------------------------------------------
-    // Обработка клика по дню
-    // ---------------------------------------------------------
     private fun onDayClicked(dayMillis: Long) {
-        // если день уже помечен как недоступный – ничего не делаем
         if (unavailableDaysUtc.contains(dayMillis)) {
             return
         }
@@ -484,23 +440,18 @@ class CarInfoActivity : AppCompatActivity() {
         val end = selectedEndUtc
 
         if (start == null || end != null) {
-            // старт ещё не выбран ИЛИ диапазон уже завершён -> начинаем новый
             selectedStartUtc = dayMillis
             selectedEndUtc = null
         } else {
-            // есть старт, но ещё нет конца
-            val startNonNull = start   // здесь уже точно не null
+            val startNonNull = start
 
             if (dayMillis < startNonNull) {
-                // кликнули раньше старта — считаем это новым стартом
                 selectedStartUtc = dayMillis
                 selectedEndUtc = null
             } else if (dayMillis == startNonNull) {
-                // второй клик по той же дате — сброс диапазона
                 selectedStartUtc = null
                 selectedEndUtc = null
             } else {
-                // проверяем, нет ли внутри диапазона занятых дат
                 var t: Long = startNonNull
                 var hasBlocked = false
                 while (t <= dayMillis) {
@@ -513,11 +464,9 @@ class CarInfoActivity : AppCompatActivity() {
 
                 if (hasBlocked) {
                     showAutoRentToast("This range includes unavailable dates")
-                    // начинаем новый диапазон с кликнутого дня
                     selectedStartUtc = dayMillis
                     selectedEndUtc = null
                 } else {
-                    // всё ок — фиксируем конец диапазона
                     selectedEndUtc = dayMillis
                 }
             }
@@ -528,9 +477,6 @@ class CarInfoActivity : AppCompatActivity() {
         updateTotalPriceLabel()
     }
 
-    // ---------------------------------------------------------
-    // Подсветка выбранного диапазона
-    // ---------------------------------------------------------
     private fun updateSelectionStyles() {
         val availableColor = ContextCompat.getColor(this, R.color.slider_track_active)
         val unavailableColor = ContextCompat.getColor(this, android.R.color.holo_red_dark)
@@ -544,7 +490,6 @@ class CarInfoActivity : AppCompatActivity() {
             val millis = cell.dateMillis
             val isUnavailable = unavailableDaysUtc.contains(millis)
 
-            // базовый стиль (доступно / недоступно)
             tv.background = null
             if (isUnavailable) {
                 tv.setTextColor(unavailableColor)
@@ -554,7 +499,6 @@ class CarInfoActivity : AppCompatActivity() {
                 tv.alpha = 1f
             }
 
-            // накладываем подсветку выбора
             if (start != null && end == null) {
                 if (millis == start) {
                     tv.setBackgroundResource(R.drawable.bg_calendar_selected)
@@ -569,9 +513,6 @@ class CarInfoActivity : AppCompatActivity() {
         }
     }
 
-    // ---------------------------------------------------------
-    // Текст под календарём + цена
-    // ---------------------------------------------------------
     private fun updateSelectedDatesLabel() {
         val pickup = formatDate(selectedStartUtc)
         val dropoff = formatDate(selectedEndUtc)
@@ -612,9 +553,6 @@ class CarInfoActivity : AppCompatActivity() {
         tvPriceTotalTop.text = "${total}$"
     }
 
-    // ---------------------------------------------------------
-    // Хелперы для слайдера / открытия брони
-    // ---------------------------------------------------------
     private fun resetSlider() {
         sliderThumb.animate()
             .translationX(0f)
@@ -637,9 +575,6 @@ class CarInfoActivity : AppCompatActivity() {
         startActivity(intent)
     }
 
-    // ---------------------------------------------------------
-    // Слайдер Book now
-    // ---------------------------------------------------------
     private fun setupSlider() {
         var downX = 0f
         var startX = 0f
@@ -707,7 +642,6 @@ class CarInfoActivity : AppCompatActivity() {
             return
         }
 
-        // 1) Проверяем, залогинен ли пользователь
         val userId = AuthManager.currentUserId(this)
         if (userId == null) {
             showAutoRentToast("Please log in to make a booking")
@@ -718,14 +652,12 @@ class CarInfoActivity : AppCompatActivity() {
         val nowUtc = System.currentTimeMillis()
         val isFutureOrToday = end >= nowUtc
 
-        // 2) Если диапазон полностью в прошлом — просто даём создать бронь (для истории)
         if (!isFutureOrToday) {
             openBookingActivity(car, start, end)
             resetSlider()
             return
         }
 
-        // 3) Будущая бронь: допускается только ОДНА активная на аккаунт
         val db = (application as AutoRentApp).db
         val bookingDao = db.bookingDao()
 
@@ -734,7 +666,6 @@ class CarInfoActivity : AppCompatActivity() {
 
             withContext(Dispatchers.Main) {
                 if (activeCount >= 1) {
-                    // Уже есть активная бронь — не даём создать вторую
                     MaterialAlertDialogBuilder(this@CarInfoActivity)
                         .setTitle("Active booking already exists")
                         .setMessage(
@@ -751,7 +682,6 @@ class CarInfoActivity : AppCompatActivity() {
 
                     resetSlider()
                 } else {
-                    // Активных броней нет — можно создавать черновик
                     openBookingActivity(car, start, end)
                     resetSlider()
                 }

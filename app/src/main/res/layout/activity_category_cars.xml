@@ -8,7 +8,6 @@
     android:background="@color/app_bg"
     tools:context=".CategoryCarsActivity">
 
-    <!-- Заголовок блока категорий (как на главной) -->
     <TextView
         android:id="@+id/tvCategoriesTitle"
         android:layout_width="wrap_content"
@@ -22,7 +21,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Ряд категорий (как табы, такой же как на главной) -->
     <HorizontalScrollView
         android:id="@+id/categoriesScroll"
         android:layout_width="0dp"
@@ -40,10 +38,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
-
-            <!-- Чипы категорий.
-                 По умолчанию все НЕактивные.
-                 Активный чип будешь подсвечивать в Activity программно. -->
 
             <TextView
                 android:id="@+id/chipAll"
@@ -124,7 +118,6 @@
         </LinearLayout>
     </HorizontalScrollView>
 
-    <!-- Список машин выбранной категории -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvCategoryCars"
         android:layout_width="0dp"
@@ -137,7 +130,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toTopOf="@id/bottomNav" />
 
-    <!-- Заглушка "Нет машин" -->
     <TextView
         android:id="@+id/tvEmptyCategory"
         android:layout_width="wrap_content"
@@ -151,7 +143,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- НИЖНЕЕ МЕНЮ (как было) -->
     <LinearLayout
         android:id="@+id/bottomNav"
         android:layout_width="387dp"
@@ -167,7 +158,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Home -->
         <FrameLayout
             android:id="@+id/navHome"
             android:layout_width="0dp"
@@ -184,7 +174,6 @@
                 android:tint="@color/bottom_nav_icon_inactive"/>
         </FrameLayout>
 
-        <!-- Cars -->
         <FrameLayout
             android:id="@+id/navCars"
             android:layout_width="0dp"
@@ -201,7 +190,6 @@
                 android:tint="@color/bottom_nav_icon_inactive"/>
         </FrameLayout>
 
-        <!-- Favorites -->
         <FrameLayout
             android:id="@+id/navFavorites"
             android:layout_width="0dp"
@@ -218,7 +206,6 @@
                 android:tint="@color/bottom_nav_icon_inactive"/>
         </FrameLayout>
 
-        <!-- Rentals -->
         <FrameLayout
             android:id="@+id/navRentals"
             android:layout_width="0dp"

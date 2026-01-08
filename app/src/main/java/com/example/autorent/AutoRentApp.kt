@@ -22,7 +22,6 @@ class AutoRentApp : Application() {
 
         db = AppDatabase.get(this)
 
-        // сидим базой (машины, пользователь, брони)
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             seedCars()
             seedUser()
@@ -31,7 +30,7 @@ class AutoRentApp : Application() {
     }
 
     // -------------------------------------------------------------------------
-    // 🟦  PART 1: Добавляем машины
+    // PART 1
     // -------------------------------------------------------------------------
     private suspend fun seedCars() {
         val carDao = db.carDao()
@@ -508,15 +507,13 @@ class AutoRentApp : Application() {
 
         carDao.insertAll(cars)
 
-        // На всякий случай — но по сути уже не обязательно,
-        // потому что isPopular/popularRank заданы выше.
         carDao.markPopularByName("Jaguar F-Type", 1)
         carDao.markPopularByName("Toyota Supra", 2)
         carDao.markPopularByName("Porsche Panamera", 3)
     }
 
     // -------------------------------------------------------------------------
-    // 🟦  PART 2: Пользователь
+    // PART 2
     // -------------------------------------------------------------------------
     private suspend fun seedUser() {
         val prefs = getSharedPreferences("auth", MODE_PRIVATE)
@@ -542,7 +539,7 @@ class AutoRentApp : Application() {
     }
 
     // -------------------------------------------------------------------------
-    // 🟦  PART 3: Тестовые бронирования
+    // PART 3
     // -------------------------------------------------------------------------
     private suspend fun seedDemoBookings() {
         val carDao = db.carDao()
@@ -574,7 +571,6 @@ class AutoRentApp : Application() {
         }
     }
 
-    // Утилита
     private fun utc(year: Int, month: Int, day: Int): Long {
         val cal = Calendar.getInstance()
         cal.set(year, month - 1, day, 0, 0, 0)

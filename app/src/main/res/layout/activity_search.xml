@@ -8,7 +8,6 @@
     android:background="@color/app_bg"
     tools:context=".SearchActivity">
 
-    <!-- Заголовок -->
     <TextView
         android:id="@+id/tvSearchTitle"
         android:layout_width="wrap_content"
@@ -22,7 +21,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Строка поиска -->
     <EditText
         android:id="@+id/etSearch"
         android:layout_width="0dp"
@@ -42,7 +40,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvSearchTitle" />
 
-    <!-- Список найденных машин -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvSearchResults"
         android:layout_width="0dp"
@@ -55,7 +52,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toTopOf="@id/bottomNav" />
 
-    <!-- Текст "Пока ничего не найдено / введите запрос" -->
     <TextView
         android:id="@+id/tvEmptySearch"
         android:layout_width="wrap_content"
@@ -69,7 +65,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Нижнее меню, лупа АКТИВНАЯ -->
     <LinearLayout
         android:id="@+id/bottomNav"
         android:layout_width="387dp"
@@ -105,7 +100,7 @@
                 android:tint="@color/bottom_nav_icon_inactive" />
         </FrameLayout>
 
-        <!-- Search (АКТИВНАЯ) -->
+        <!-- Search -->
         <FrameLayout
             android:id="@+id/navCars"
             android:layout_width="0dp"

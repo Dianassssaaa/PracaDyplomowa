@@ -8,7 +8,6 @@
     android:background="@color/app_bg"
     tools:context=".CarInfoActivity">
 
-    <!-- Кнопка "назад" -->
     <ImageView
         android:id="@+id/btnBack"
         android:layout_width="32dp"
@@ -20,7 +19,6 @@
         app:layout_constraintTop_toTopOf="parent"
         tools:ignore="ContentDescription" />
 
-    <!-- ПРОКРУЧИВАЕМЫЙ КОНТЕНТ -->
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scrollContent"
         android:layout_width="0dp"
@@ -36,7 +34,6 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- КАРТОЧКА МАШИНЫ -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardCar"
                 android:layout_width="match_parent"
@@ -56,7 +53,6 @@
                     android:layout_height="wrap_content"
                     android:padding="16dp">
 
-                    <!-- Название -->
                     <TextView
                         android:id="@+id/tvTitle"
                         android:layout_width="0dp"
@@ -71,7 +67,6 @@
                         app:layout_constraintTop_toTopOf="parent"
                         tools:text="Jaguar F-Type" />
 
-                    <!-- Крупная зона клика по сердечку -->
                     <FrameLayout
                         android:id="@+id/btnFavArea"
                         android:layout_width="48dp"
@@ -96,7 +91,6 @@
                             android:scaleType="centerInside" />
                     </FrameLayout>
 
-                    <!-- Фото машины -->
                     <ImageView
                         android:id="@+id/ivPhoto"
                         android:layout_width="0dp"
@@ -109,7 +103,6 @@
                         app:layout_constraintTop_toBottomOf="@id/tvTitle"
                         tools:src="@drawable/car_jaguar" />
 
-                    <!-- Доп. инфо слева снизу -->
                     <TextView
                         android:id="@+id/tvInfo"
                         android:layout_width="wrap_content"
@@ -120,7 +113,6 @@
                         app:layout_constraintBottom_toBottomOf="parent"
                         tools:text="Sport" />
 
-                    <!-- Цена справа снизу -->
                     <TextView
                         android:id="@+id/tvPrice"
                         android:layout_width="wrap_content"
@@ -134,7 +126,6 @@
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Car specs -->
             <TextView
                 android:id="@+id/tvSpecsTitle"
                 android:layout_width="wrap_content"
@@ -146,7 +137,6 @@
                 android:textColor="@color/grey"
                 android:textSize="18sp" />
 
-            <!-- КАРТОЧКА СПЕКОВ -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardSpecs"
                 android:layout_width="match_parent"
@@ -165,7 +155,6 @@
                     android:orientation="vertical"
                     android:padding="16dp">
 
-                    <!-- первая строка -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -243,7 +232,6 @@
                         </LinearLayout>
                     </LinearLayout>
 
-                    <!-- вторая строка -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -336,7 +324,6 @@
                 android:textColor="@color/grey"
                 android:textSize="18sp" />
 
-            <!-- КАРТОЧКА КАЛЕНДАРЯ -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardDates"
                 android:layout_width="match_parent"
@@ -356,7 +343,6 @@
                     android:orientation="vertical"
                     android:padding="16dp">
 
-                    <!-- Шапка месяца -->
                     <LinearLayout
                         android:id="@+id/layoutMonthHeader"
                         android:layout_width="match_parent"
@@ -365,7 +351,6 @@
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
-                        <!-- стрелка НАЗАД -->
                         <ImageView
                             android:id="@+id/btnPrevMonth"
                             android:layout_width="24dp"
@@ -375,7 +360,6 @@
                             android:tint="@color/grey"
                             android:contentDescription="@string/app_name" />
 
-                        <!-- заголовок месяца -->
                         <TextView
                             android:id="@+id/tvMonthLabel"
                             android:layout_width="0dp"
@@ -388,7 +372,6 @@
                             android:textSize="14sp"
                             tools:text="January 2026" />
 
-                        <!-- стрелка ВПЕРЁД -->
                         <ImageView
                             android:id="@+id/btnNextMonth"
                             android:layout_width="24dp"
@@ -400,7 +383,6 @@
                             android:contentDescription="@string/app_name" />
                     </LinearLayout>
 
-                    <!-- Дни недели -->
                     <LinearLayout
                         android:id="@+id/layoutWeekDays"
                         android:layout_width="match_parent"
@@ -473,7 +455,6 @@
                             android:textSize="12sp" />
                     </LinearLayout>
 
-                    <!-- Сетка дней месяца -->
                     <GridLayout
                         android:id="@+id/gridCalendarDays"
                         android:layout_width="match_parent"
@@ -483,7 +464,6 @@
                         android:rowCount="6"
                         android:useDefaultMargins="true" />
 
-                    <!-- Легенда -->
                     <LinearLayout
                         android:id="@+id/layoutLegend"
                         android:layout_width="match_parent"
@@ -539,7 +519,6 @@
                         </LinearLayout>
                     </LinearLayout>
 
-                    <!-- Выбранный диапазон -->
                     <TextView
                         android:id="@+id/tvSelectedDates"
                         android:layout_width="match_parent"
@@ -549,7 +528,6 @@
                         android:textColor="@color/grey"
                         android:textSize="14sp" />
 
-                    <!-- Итоговая цена -->
                     <TextView
                         android:id="@+id/tvTotalPrice"
                         android:layout_width="wrap_content"
@@ -560,7 +538,7 @@
                         android:textSize="14sp"
                         tools:text="Total: $450 for 3 days" />
 
-                    <!-- Спрятанные старые поля (если где-то ещё используются в коде) -->
+
                     <LinearLayout
                         android:id="@+id/layoutDates"
                         android:layout_width="match_parent"
@@ -600,7 +578,6 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Свайповый слайдер Book now -->
     <FrameLayout
         android:id="@+id/sliderContainer"
         android:layout_width="0dp"

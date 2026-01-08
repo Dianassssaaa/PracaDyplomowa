@@ -20,7 +20,6 @@ data class User(
     @ColumnInfo(name = "password_hash")
     val passwordHash: String,
 
-    // defaultValue поможет при миграциях/старых строках, а дефолт в Kotlin – при создании объекта
     @ColumnInfo(name = "created_at", defaultValue = "0")
     val createdAt: Long = System.currentTimeMillis()
 )

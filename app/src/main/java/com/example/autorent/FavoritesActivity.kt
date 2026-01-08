@@ -39,17 +39,13 @@ class FavoritesActivity : AppCompatActivity() {
         val db = AppDatabase.get(applicationContext)
         val favoriteDao = db.favoriteDao()
 
-        // ---- Recycler с любимыми машинами ----
         adapter = CarListAdapter(
             onCarClick = { car: Car ->
-                // открыть экран с деталями машины
                 CarInfoActivity.start(this, car.id)
             },
             onFavClick = { car: Car ->
-                // На экране избранного клик по сердцу = УДАЛИТЬ из избранного для текущего пользователя
                 lifecycleScope.launch(Dispatchers.IO) {
                     favoriteDao.removeFavorite(userId, car.id)
-                    // список сам обновится через observeFavoriteCars
                 }
             }
         )
@@ -58,10 +54,8 @@ class FavoritesActivity : AppCompatActivity() {
         rvFavorites.adapter = adapter
         rvFavorites.setHasFixedSize(false)
 
-        // наблюдаем избранные МАШИНЫ ТЕКУЩЕГО ПОЛЬЗОВАТЕЛЯ
         lifecycleScope.launch {
             favoriteDao.observeFavoriteCars(userId).collectLatest { list ->
-                // принудительно помечаем их как isFavorite = true для адаптера
                 val uiList = list.map { car -> car.copy(isFavorite = true) }
 
                 adapter.submitList(uiList)
@@ -76,7 +70,6 @@ class FavoritesActivity : AppCompatActivity() {
     }
 
     private fun setupBottomNav() {
-        // Home → главная
         findViewById<View>(R.id.navHome).setOnClickListener {
             startActivity(
                 Intent(this, MainPageActivity::class.java)

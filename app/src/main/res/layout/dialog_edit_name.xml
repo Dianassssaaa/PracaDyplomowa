@@ -11,7 +11,6 @@
     android:paddingTop="20dp"
     android:paddingBottom="16dp">
 
-    <!-- Заголовок -->
     <TextView
         android:id="@+id/tvDialogTitle"
         android:layout_width="wrap_content"
@@ -21,7 +20,6 @@
         android:textColor="@color/grey"
         android:fontFamily="@font/montserrat_bold" />
 
-    <!-- Поле ввода имени -->
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/tilName"
         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
@@ -47,7 +45,7 @@
             android:inputType="textPersonName" />
     </com.google.android.material.textfield.TextInputLayout>
 
-    <!-- Кнопки Cancel / Save -->
+    <!-- Cancel / Save -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

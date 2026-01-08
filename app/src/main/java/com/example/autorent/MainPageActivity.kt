@@ -18,26 +18,21 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 class MainPageActivity : AppCompatActivity() {
-
-    // используем тот же адаптер, что и на экранах категорий
     private lateinit var popularAdapter: CategoryCarsAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main_page)
 
-        // активная вкладка – Home
         setupBottomNav(activeTabId = R.id.navHome)
 
         setupCategoryChips()
         setupPopularBlock()
     }
 
-    // ---------- нижняя панель (иконки) ----------
     private fun setupBottomNav(activeTabId: Int) {
         // Home
         findViewById<View?>(R.id.navHome)?.setOnClickListener {
-            // уже здесь – ничего не делаем
         }
 
         // Search
@@ -81,8 +76,6 @@ class MainPageActivity : AppCompatActivity() {
             }
         }
     }
-
-    // ---------- клики по категориям (чипы сверху) ----------
     private fun setupCategoryChips() {
         findViewById<View>(R.id.chipAll).setOnClickListener {
             openCategory(CategoryCarsActivity.CAT_ALL)
@@ -103,8 +96,6 @@ class MainPageActivity : AppCompatActivity() {
             openCategory(CategoryCarsActivity.CAT_SPORT)
         }
     }
-
-    // ---------- блок "Popular cars" c per-user лайками ----------
     private fun setupPopularBlock() {
         val rvPopular: RecyclerView = findViewById(R.id.rvPopular)
 
@@ -141,13 +132,11 @@ class MainPageActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
             if (userId == null) {
-                // не залогинен – просто показываем список, сердечки пустые
                 carDao.observePopular(limit = 3).collectLatest { list ->
                     val uiList = list.map { it.copy(isFavorite = false) }
                     popularAdapter.submitList(uiList)
                 }
             } else {
-                // залогинен – комбинируем популярные + избранные этого пользователя
                 combine(
                     carDao.observePopular(limit = 3),
                     favoriteDao.observeFavoriteCars(userId)
@@ -162,8 +151,6 @@ class MainPageActivity : AppCompatActivity() {
             }
         }
     }
-
-    // ---------- переход на экран списка по категории ----------
     private fun openCategory(categoryCode: String) {
         val intent = Intent(this, CategoryCarsActivity::class.java).apply {
             putExtra(CategoryCarsActivity.EXTRA_CATEGORY_CODE, categoryCode)

@@ -4,10 +4,6 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import androidx.recyclerview.widget.RecyclerView
 
-/**
- * images — список drawable id.
- * cropIds — какие id надо кропать "во всю карточку". Остальные будут FIT_CENTER.
- */
 class ImagePagerAdapter(
     private val images: List<Int>,
     private val cropIds: Set<Int> = emptySet()
@@ -30,7 +26,6 @@ class ImagePagerAdapter(
 
     override fun onBindViewHolder(holder: VH, position: Int) {
         val id = images[position]
-        // Только отмеченные cropIds делаем на весь размер
         if (cropIds.contains(id)) {
             holder.iv.scaleType = ImageView.ScaleType.CENTER_CROP
             holder.iv.adjustViewBounds = false

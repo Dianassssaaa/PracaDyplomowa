@@ -51,25 +51,35 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/instr" />
 
-    <!-- Input: Name -->
-    <EditText
-        android:id="@+id/name_imp"
+    <!-- Card: Name (как на логине) -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardName"
         android:layout_width="0dp"
         android:layout_height="52dp"
         android:layout_marginStart="16dp"
         android:layout_marginTop="8dp"
         android:layout_marginEnd="16dp"
-        android:background="@drawable/rounded_edittext_bg"
-        android:backgroundTint="@android:color/transparent"
-        android:hint="Enter your name"
-        android:imeOptions="actionNext"
-        android:inputType="textPersonName"
-        android:paddingHorizontal="16dp"
-        android:textColor="@color/grey"
-        android:textColorHint="#B0B3BD"
+        app:cardCornerRadius="24dp"
+        app:cardBackgroundColor="#F8F8F8"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp"
+        app:strokeColor="@android:color/transparent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/name_label" />
+        app:layout_constraintTop_toBottomOf="@id/name_label">
+
+        <EditText
+            android:id="@+id/name_imp"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:hint="Enter your name"
+            android:imeOptions="actionNext"
+            android:inputType="textPersonName"
+            android:paddingHorizontal="16dp"
+            android:textColor="@color/grey"
+            android:textColorHint="#B0B3BD" />
+    </com.google.android.material.card.MaterialCardView>
 
     <!-- Label: Email -->
     <TextView
@@ -83,28 +93,38 @@
         android:textColor="@color/grey"
         android:textSize="16sp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/name_imp" />
+        app:layout_constraintTop_toBottomOf="@id/cardName" />
 
-    <!-- Input: Email -->
-    <EditText
-        android:id="@+id/email_imp2"
+    <!-- Card: Email (как на логине) -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardEmailCreate"
         android:layout_width="0dp"
         android:layout_height="52dp"
         android:layout_marginStart="16dp"
         android:layout_marginTop="8dp"
         android:layout_marginEnd="16dp"
-        android:autofillHints="emailAddress"
-        android:background="@drawable/rounded_edittext_bg"
-        android:backgroundTint="@android:color/transparent"
-        android:hint="name@example.com"
-        android:imeOptions="actionNext"
-        android:inputType="textEmailAddress"
-        android:paddingHorizontal="16dp"
-        android:textColor="@color/grey"
-        android:textColorHint="#B0B3BD"
+        app:cardCornerRadius="24dp"
+        app:cardBackgroundColor="#F8F8F8"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp"
+        app:strokeColor="@android:color/transparent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/email2" />
+        app:layout_constraintTop_toBottomOf="@id/email2">
+
+        <EditText
+            android:id="@+id/email_imp2"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:autofillHints="emailAddress"
+            android:hint="name@example.com"
+            android:imeOptions="actionNext"
+            android:inputType="textEmailAddress"
+            android:paddingHorizontal="16dp"
+            android:textColor="@color/grey"
+            android:textColorHint="#B0B3BD" />
+    </com.google.android.material.card.MaterialCardView>
 
     <!-- Label: Password -->
     <TextView
@@ -118,56 +138,69 @@
         android:textColor="@color/grey"
         android:textSize="16sp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/email_imp2" />
+        app:layout_constraintTop_toBottomOf="@id/cardEmailCreate" />
 
-    <!-- Password container: поле + глаз -->
-    <LinearLayout
+    <!-- Card: Password + глаз (как на логине) -->
+    <com.google.android.material.card.MaterialCardView
         android:id="@+id/passwordContainer"
         android:layout_width="0dp"
         android:layout_height="52dp"
         android:layout_marginStart="16dp"
         android:layout_marginTop="8dp"
         android:layout_marginEnd="16dp"
-        android:background="@drawable/rounded_edittext_bg"
-        android:backgroundTint="@android:color/transparent"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
+        app:cardCornerRadius="24dp"
+        app:cardBackgroundColor="#F8F8F8"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp"
+        app:strokeColor="@android:color/transparent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/passw2">
 
-        <EditText
-            android:id="@+id/passsw_imp3"
-            android:layout_width="0dp"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="@android:color/transparent"
-            android:hint="Create a password"
-            android:imeOptions="actionDone"
-            android:inputType="textPassword"
             android:paddingStart="16dp"
-            android:paddingEnd="8dp"
-            android:textColor="@color/grey"
-            android:textColorHint="#B0B3BD" />
+            android:paddingEnd="8dp">
 
-        <FrameLayout
-            android:id="@+id/btnTogglePassword"
-            android:layout_width="48dp"
-            android:layout_height="match_parent"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?attr/selectableItemBackgroundBorderless">
+            <EditText
+                android:id="@+id/passsw_imp3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:background="@android:color/transparent"
+                android:hint="Create a password"
+                android:imeOptions="actionDone"
+                android:inputType="textPassword"
+                android:textColor="@color/grey"
+                android:textColorHint="#B0B3BD"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/btnTogglePassword"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
 
-            <ImageView
-                android:id="@+id/ivTogglePassword"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_hide"
-                android:tint="@color/bottom_nav_icon_inactive"
-                tools:ignore="ContentDescription" />
-        </FrameLayout>
-    </LinearLayout>
+            <FrameLayout
+                android:id="@+id/btnTogglePassword"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent">
+
+                <ImageView
+                    android:id="@+id/ivTogglePassword"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_hide"
+                    android:tint="@color/grey"
+                    tools:ignore="ContentDescription" />
+            </FrameLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
 
     <!-- Privacy Policy -->
     <CheckBox

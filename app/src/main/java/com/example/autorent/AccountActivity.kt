@@ -34,7 +34,6 @@ class AccountActivity : AppCompatActivity() {
         tvUserName = findViewById(R.id.tvUserName)
         tvUserEmail = findViewById(R.id.tvUserEmail)
 
-        // Читаем данные из AuthManager
         val name = AuthManager.currentUserName(this) ?: "User"
         val email = AuthManager.currentUserEmail(this) ?: ""
 
@@ -42,17 +41,14 @@ class AccountActivity : AppCompatActivity() {
         tvUserName.text = name
         tvUserEmail.text = email
 
-        // Edit name
         findViewById<View>(R.id.btnEditName).setOnClickListener {
             showEditNameDialog()
         }
 
-        // Открыть экран смены пароля
         findViewById<View>(R.id.rowChangePassword).setOnClickListener {
             startActivity(Intent(this, ChangePasswordActivity::class.java))
         }
 
-        // Полный logout -> чистим сессию и открываем ChangePasswordActivity
         findViewById<View>(R.id.rowLogout).setOnClickListener {
             AuthManager.logout(this)
 
@@ -61,7 +57,6 @@ class AccountActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        // Открываем историю бронирований (отдельный экран)
         findViewById<View>(R.id.btnOpenBookings).setOnClickListener {
             startActivity(Intent(this, BookingHistoryActivity::class.java))
         }
@@ -69,9 +64,7 @@ class AccountActivity : AppCompatActivity() {
         setupBottomNav()
     }
 
-    // --------------------------------------------------------------------
-    // Красивый кастомный диалог редактирования имени
-    // --------------------------------------------------------------------
+
     private fun showEditNameDialog() {
         val currentName = AuthManager.currentUserName(this) ?: ""
         val email = AuthManager.currentUserEmail(this)
@@ -116,13 +109,9 @@ class AccountActivity : AppCompatActivity() {
 
         dialog.show()
 
-        // Прозрачный фон окна, чтобы был виден наш белый bg_dialog_autorent
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
     }
 
-    // --------------------------------------------------------------------
-    // Обновление имени пользователя в БД и UI
-    // --------------------------------------------------------------------
     private fun updateUserName(email: String, newName: String) {
         lifecycleScope.launch(Dispatchers.IO) {
             val db = AppDatabase.get(applicationContext)
@@ -134,7 +123,6 @@ class AccountActivity : AppCompatActivity() {
                 userDao.update(updated)
 
                 withContext(Dispatchers.Main) {
-                    // Обновляем AuthManager, чтобы имя везде было актуальным
                     AuthManager.login(
                         this@AccountActivity,
                         updated.id,
@@ -155,9 +143,6 @@ class AccountActivity : AppCompatActivity() {
         }
     }
 
-    // --------------------------------------------------------------------
-    // Нижнее меню
-    // --------------------------------------------------------------------
     private fun setupBottomNav() {
         // Home
         findViewById<View>(R.id.navHome).setOnClickListener {

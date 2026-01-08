@@ -11,7 +11,7 @@ import androidx.room.PrimaryKey
     indices = [
         Index(value = ["car_id"]),
         Index(value = ["start_utc"]),
-        Index(value = ["user_id"]) // 🔹 чтобы быстро искать брони пользователя
+        Index(value = ["user_id"])
     ],
     foreignKeys = [
         ForeignKey(
@@ -30,21 +30,15 @@ data class Booking(
     @ColumnInfo(name = "car_id")
     val carId: Long,
 
-    // 🔹 Владелец брони.
-    //    Для "системных" бронирований (чисто для занятых дат в календаре)
-    //    оставляем null.
     @ColumnInfo(name = "user_id")
     val userId: Long? = null,
 
-    // начало брони (UTC millis, включительно)
     @ColumnInfo(name = "start_utc")
     val startUtc: Long,
 
-    // конец брони (UTC millis, включительно)
     @ColumnInfo(name = "end_utc")
     val endUtc: Long,
 
-    // просто время создания — удобно для истории/отладки
     @ColumnInfo(name = "created_at")
     val createdAt: Long = System.currentTimeMillis()
 )

@@ -43,7 +43,6 @@ class CategoryCarsActivity : AppCompatActivity() {
 
         val categoryCode = intent.getStringExtra(EXTRA_CATEGORY_CODE) ?: CAT_ALL
 
-        // --------- ЧИПЫ КАТЕГОРИЙ ---------
         val chipAll       = findViewById<TextView>(R.id.chipAll)
         val chipEconomy   = findViewById<TextView>(R.id.chipEconomy)
         val chipSedan     = findViewById<TextView>(R.id.chipSedan)
@@ -53,14 +52,11 @@ class CategoryCarsActivity : AppCompatActivity() {
 
         val allChips = listOf(chipAll, chipEconomy, chipSedan, chipCrossover, chipPremium, chipSport)
 
-        // подсветка текущей категории
         highlightCurrentCategory(categoryCode, allChips)
 
-        // автопрокрутка к активному чипу
         val selectedChip = getChipForCategory(categoryCode, allChips)
         scrollToSelectedChip(selectedChip)
 
-        // клики по чипам — та же Activity, другая категория
         chipAll.setOnClickListener       { openCategory(CAT_ALL,       categoryCode) }
         chipEconomy.setOnClickListener   { openCategory(CAT_ECONOMY,   categoryCode) }
         chipSedan.setOnClickListener     { openCategory(CAT_SEDAN,     categoryCode) }
@@ -68,7 +64,6 @@ class CategoryCarsActivity : AppCompatActivity() {
         chipPremium.setOnClickListener   { openCategory(CAT_PREMIUM,   categoryCode) }
         chipSport.setOnClickListener     { openCategory(CAT_SPORT,     categoryCode) }
 
-        // --------- RECYCLER С МАШИНАМИ ---------
         val rv = findViewById<RecyclerView>(R.id.rvCategoryCars)
 
         val db = AppDatabase.get(applicationContext)
@@ -92,7 +87,6 @@ class CategoryCarsActivity : AppCompatActivity() {
                         } else {
                             favoriteDao.insert(Favorite(uid, car.id))
                         }
-                        // список категории обновится через combine ниже
                     }
                 }
             }
@@ -116,14 +110,12 @@ class CategoryCarsActivity : AppCompatActivity() {
             val tvEmpty = findViewById<View>(R.id.tvEmptyCategory)
 
             if (userId == null) {
-                // не залогинен – просто показываем список, сердечки пустые
                 flow.collectLatest { list ->
                     val uiList = list.map { it.copy(isFavorite = false) }
                     adapter.submitList(uiList)
                     tvEmpty.visibility = if (uiList.isEmpty()) View.VISIBLE else View.GONE
                 }
             } else {
-                // залогинен – комбинируем список категории + избранные этого пользователя
                 combine(
                     flow,
                     favoriteDao.observeFavoriteCars(userId)
@@ -139,11 +131,9 @@ class CategoryCarsActivity : AppCompatActivity() {
             }
         }
 
-        // --------- НИЖНЕЕ МЕНЮ ---------
         setupBottomNav()
     }
 
-    /** Подсветка активного чипа категории */
     private fun highlightCurrentCategory(categoryCode: String, allChips: List<TextView>) {
         allChips.forEach { chip ->
             chip.setBackgroundResource(R.drawable.bg_category_chip_unselected)
@@ -155,7 +145,6 @@ class CategoryCarsActivity : AppCompatActivity() {
         selectedChip.setTextColor(ContextCompat.getColor(this, android.R.color.white))
     }
 
-    /** Возвращает TextView чипа для конкретной категории */
     private fun getChipForCategory(categoryCode: String, allChips: List<TextView>): TextView {
         val chipAll       = allChips[0]
         val chipEconomy   = allChips[1]
@@ -174,7 +163,6 @@ class CategoryCarsActivity : AppCompatActivity() {
         }
     }
 
-    /** Прокрутить HorizontalScrollView к выбранному чипу */
     private fun scrollToSelectedChip(selectedChip: TextView) {
         val scrollView = findViewById<HorizontalScrollView>(R.id.categoriesScroll)
         scrollView.post {
@@ -184,7 +172,6 @@ class CategoryCarsActivity : AppCompatActivity() {
         }
     }
 
-    /** Открыть категорию (если это не та же самая) */
     private fun openCategory(targetCode: String, currentCode: String) {
         if (targetCode == currentCode) return
 
@@ -196,9 +183,7 @@ class CategoryCarsActivity : AppCompatActivity() {
         finish()
     }
 
-    /** Навигация нижним меню */
     private fun setupBottomNav() {
-        // Home – вернуться на главный экран
         findViewById<View>(R.id.navHome).setOnClickListener {
             finish()
             overridePendingTransition(R.anim.fade_in, R.anim.fade_out)
@@ -210,26 +195,23 @@ class CategoryCarsActivity : AppCompatActivity() {
             overridePendingTransition(R.anim.fade_in, R.anim.fade_out)
         }
 
-        // Favorites – открываем экран избранного
+        // Favorites
         findViewById<View>(R.id.navFavorites).setOnClickListener {
             startActivity(Intent(this, FavoritesActivity::class.java))
             overridePendingTransition(R.anim.fade_in, R.anim.fade_out)
         }
 
-        // Rentals / Booking – ведёт на BookingActivity (или логин)
+        // Rentals / Booking
         findViewById<View>(R.id.navRentals).setOnClickListener {
             val userId = AuthManager.currentUserId(this)
             if (userId == null) {
-                // если не залогинен — кидаем на логин
                 startActivity(Intent(this, LogInActivity::class.java))
             } else {
-                // если залогинен — открываем экран брони
                 startActivity(Intent(this, BookingActivity::class.java))
             }
             overridePendingTransition(R.anim.fade_in, R.anim.fade_out)
         }
 
-        // Account – ведёт на AccountActivity (или логин)
         findViewById<View>(R.id.navAccount).setOnClickListener {
             val userId = AuthManager.currentUserId(this)
             if (userId == null) {

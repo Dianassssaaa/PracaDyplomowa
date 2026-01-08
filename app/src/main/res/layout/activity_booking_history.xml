@@ -8,7 +8,6 @@
     android:background="@color/app_bg"
     tools:context=".BookingHistoryActivity">
 
-    <!-- Кнопка "назад" -->
     <ImageView
         android:id="@+id/btnBack"
         android:layout_width="32dp"
@@ -20,7 +19,6 @@
         app:layout_constraintTop_toTopOf="parent"
         tools:ignore="ContentDescription" />
 
-    <!-- Заголовок -->
     <TextView
         android:id="@+id/tvHistoryTitle"
         android:layout_width="wrap_content"
@@ -34,7 +32,6 @@
         app:layout_constraintTop_toTopOf="@id/btnBack"
         app:layout_constraintBottom_toBottomOf="@id/btnBack" />
 
-    <!-- Список истории -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvHistory"
         android:layout_width="0dp"
@@ -50,7 +47,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         tools:listitem="@layout/item_booking_history" />
 
-    <!-- Пустое состояние -->
     <TextView
         android:id="@+id/tvEmptyHistory"
         android:layout_width="wrap_content"

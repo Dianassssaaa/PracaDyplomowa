@@ -13,9 +13,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AutoRent">
 
-        <!-- Экраны приложения -->
-
-        <!-- ВАЖНО: singleTop, чтобы onNewIntent() вызывался и даты стирались -->
         <activity
             android:name=".MainPageActivity"
             android:launchMode="singleTop"
@@ -29,7 +26,6 @@
             android:name=".LogInActivity"
             android:exported="false" />
 
-        <!-- Стартовый экран -->
         <activity
             android:name=".StartActivity"
             android:exported="true">
@@ -39,7 +35,6 @@
             </intent-filter>
         </activity>
 
-        <!-- AndroidManifest.xml внутри <application> -->
         <activity
             android:name=".AccountActivity"
             android:exported="false" />

@@ -21,7 +21,6 @@ import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import java.util.TimeZone
 import java.util.concurrent.TimeUnit
 
 class BookingActivity : AppCompatActivity() {
@@ -36,8 +35,6 @@ class BookingActivity : AppCompatActivity() {
             context.startActivity(intent)
         }
     }
-
-    // ---------- ЧЕРНОВИК (один на пользователя) ----------
 
     private data class BookingDraft(
         val carId: Long,
@@ -80,12 +77,10 @@ class BookingActivity : AppCompatActivity() {
         draftPrefs().edit().clear().apply()
     }
 
-    // ---------- Текущее состояние экрана ----------
-
     private var currentCarId: Long? = null
     private var currentStartUtc: Long? = null
     private var currentEndUtc: Long? = null
-    private var currentBookingId: Long? = null   // id сохранённой брони (если есть)
+    private var currentBookingId: Long? = null
 
     // views
     private lateinit var tvBookingStatus: TextView
@@ -119,7 +114,6 @@ class BookingActivity : AppCompatActivity() {
         val endUtcExtra = intent.getLongExtra(EXTRA_END_UTC, -1L)
 
         if (carIdExtra > 0L && startUtcExtra > 0L && endUtcExtra > 0L) {
-            // Пришли с экрана машины – создаём/обновляем черновик
             showDraft(
                 BookingDraft(
                     carId = carIdExtra,
@@ -129,12 +123,10 @@ class BookingActivity : AppCompatActivity() {
             )
             saveDraft(carIdExtra, startUtcExtra, endUtcExtra)
         } else {
-            // Пришли из меню – сначала пробуем взять черновик
             val draft = loadDraft()
             if (draft != null) {
                 showDraft(draft)
             } else {
-                // Если черновика нет – показываем последнюю АКТИВНУЮ бронь
                 loadLastBookingOrShowEmpty()
             }
         }
@@ -164,7 +156,6 @@ class BookingActivity : AppCompatActivity() {
         btnCancel.visibility = View.GONE
     }
 
-    // ---------- показ черновика ----------
     private fun showDraft(draft: BookingDraft) {
         currentCarId = draft.carId
         currentStartUtc = draft.startUtc
@@ -190,26 +181,35 @@ class BookingActivity : AppCompatActivity() {
         tvBookingId.text = "—"
     }
 
-    // ---------------------------------------------------------
-    // Форматирование дат
-    // ---------------------------------------------------------
+    private val MILLIS_IN_DAY = 24L * 60L * 60L * 1000L
+
+    private fun normalizeToMidnightLocal(millis: Long): Long {
+        val cal = java.util.Calendar.getInstance()
+        cal.timeInMillis = millis
+        cal.set(java.util.Calendar.HOUR_OF_DAY, 0)
+        cal.set(java.util.Calendar.MINUTE, 0)
+        cal.set(java.util.Calendar.SECOND, 0)
+        cal.set(java.util.Calendar.MILLISECOND, 0)
+        return cal.timeInMillis
+    }
+
+    private fun calculateDaysInclusive(startUtc: Long, endUtc: Long): Int {
+        val startNorm = normalizeToMidnightLocal(startUtc)
+        val endNorm = normalizeToMidnightLocal(endUtc)
+        val diffDays = ((endNorm - startNorm) / MILLIS_IN_DAY).toInt()
+        return (diffDays + 1).coerceAtLeast(1)
+    }
+
     private fun bindDates(startUtc: Long, endUtc: Long) {
-        val df = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).apply {
-            timeZone = TimeZone.getTimeZone("UTC")
-        }
+        val df = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
 
         val startDate = df.format(Date(startUtc))
         val endDate = df.format(Date(endUtc))
         tvBookingDates.text = "$startDate – $endDate"
 
-        val diffMillis = endUtc - startUtc
-        val days = TimeUnit.MILLISECONDS.toDays(diffMillis).coerceAtLeast(1L).toInt()
-        tvBookingDays.text = "$days days"
+        val days = calculateDaysInclusive(startUtc, endUtc)
+        tvBookingDays.text = "$days day${if (days > 1) "s" else ""}"
     }
-
-    // ---------------------------------------------------------
-    // Загрузка машины и заполнение карточки
-    // ---------------------------------------------------------
     private fun loadCarAndBindUi(
         carId: Long,
         startUtc: Long,
@@ -248,11 +248,7 @@ class BookingActivity : AppCompatActivity() {
                     }
                 }
 
-                val diffMillis = endUtc - startUtc
-                val days = TimeUnit.MILLISECONDS
-                    .toDays(diffMillis)
-                    .coerceAtLeast(1L)
-                    .toInt()
+                val days = calculateDaysInclusive(startUtc, endUtc)
                 val total = pricePerDay * days
                 tvBookingTotal.text = String.format("$%.0f", total)
 
@@ -274,9 +270,6 @@ class BookingActivity : AppCompatActivity() {
         }
     }
 
-    // ---------------------------------------------------------
-    // Последняя АКТИВНАЯ бронь пользователя
-    // ---------------------------------------------------------
     private fun loadLastBookingOrShowEmpty() {
         val userId = currentUserId
         if (userId == null) {
@@ -327,9 +320,6 @@ class BookingActivity : AppCompatActivity() {
         }
     }
 
-    // ---------------------------------------------------------
-    // Нажатие на Confirm
-    // ---------------------------------------------------------
     private fun onConfirmClicked() {
         val userId = currentUserId
         if (userId == null) {
@@ -353,7 +343,6 @@ class BookingActivity : AppCompatActivity() {
 
             val isFutureOrToday = endUtc >= nowUtc
 
-            // 1) Проверяем, не существует ли уже такая бронь (любая — и прошлое, и будущее)
             val existing = bookingDao.getByCarAndDates(carId, userId, startUtc, endUtc)
             if (existing != null) {
                 withContext(Dispatchers.Main) {
@@ -378,7 +367,6 @@ class BookingActivity : AppCompatActivity() {
                 return@launch
             }
 
-            // 2) Если бронируем БУДУЩЕЕ — допускается только 1 активная бронь
             if (isFutureOrToday) {
                 val activeCount = bookingDao.countActive(nowUtc, userId)
                 if (activeCount >= 1) {
@@ -386,7 +374,6 @@ class BookingActivity : AppCompatActivity() {
                         showAutoRentToast(
                             "You already have an active booking.\nCancel it before creating a new one."
                         )
-                        // Очищаем черновик и показываем актуальную бронь
                         clearDraft()
                         loadLastBookingOrShowEmpty()
                     }
@@ -394,7 +381,6 @@ class BookingActivity : AppCompatActivity() {
                 }
             }
 
-            // 3) Создаём бронь
             val booking = Booking(
                 carId = carId,
                 userId = userId,
@@ -421,7 +407,6 @@ class BookingActivity : AppCompatActivity() {
                     tvBookingId.text = "AR-$newId"
                     showAutoRentToast("Booking confirmed")
                 } else {
-                    // Полностью прошедший диапазон → сразу в историю
                     tvBookingStatus.text = "Completed"
                     tvBookingStatus.setTextColor(
                         ContextCompat.getColor(
@@ -432,7 +417,6 @@ class BookingActivity : AppCompatActivity() {
                     tvBookingId.text = "AR-$newId"
                     showAutoRentToast("Booking added to history")
 
-                    // сразу открываем экран истории
                     startActivity(Intent(this@BookingActivity, BookingHistoryActivity::class.java))
                     finish()
                 }
@@ -440,13 +424,9 @@ class BookingActivity : AppCompatActivity() {
         }
     }
 
-    // ---------------------------------------------------------
-    // Нажатие на Cancel booking
-    // ---------------------------------------------------------
     private fun onCancelClicked() {
         val bookingId = currentBookingId
 
-        // Если id нет — это только черновик
         if (bookingId == null) {
             clearDraft()
             currentCarId = null
@@ -461,7 +441,6 @@ class BookingActivity : AppCompatActivity() {
             return
         }
 
-        // Отмена сохранённой брони
         MaterialAlertDialogBuilder(this)
             .setTitle("Cancel booking")
             .setMessage("Are you sure you want to cancel this booking?")
@@ -486,9 +465,6 @@ class BookingActivity : AppCompatActivity() {
             .show()
     }
 
-    // ---------------------------------------------------------
-    // Нижнее меню
-    // ---------------------------------------------------------
     private fun setupBottomNav() {
         findViewById<View>(R.id.navHome).setOnClickListener {
             startActivity(

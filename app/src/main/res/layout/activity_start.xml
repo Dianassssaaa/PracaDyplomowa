@@ -8,7 +8,6 @@
     android:background="@color/bottom_nav_bg"
     tools:context=".StartActivity">
 
-    <!-- Горизонтальный гайдлайн: граница между картинкой и светлым блоком -->
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/glHeroBottom"
         android:layout_width="wrap_content"
@@ -16,7 +15,6 @@
         android:orientation="horizontal"
         app:layout_constraintGuide_percent="0.78" />
 
-    <!-- Фон с машиной, сверху до гайдлайна -->
     <ImageView
         android:id="@+id/ivStartCar"
         android:layout_width="0dp"
@@ -30,7 +28,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Нижний светлый блок: кнопка + ссылка, высота как на логине примерно -->
     <TextView
         android:id="@+id/tvTitle"
         android:layout_width="0dp"
@@ -95,7 +92,6 @@
             android:textSize="16sp"
             app:cornerRadius="28dp" />
 
-        <!-- Ссылка на создание аккаунта -->
         <TextView
             android:id="@+id/tvCreateAccount"
             android:layout_width="match_parent"

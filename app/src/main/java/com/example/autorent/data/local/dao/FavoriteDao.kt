@@ -11,17 +11,9 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface FavoriteDao {
 
-    /**
-     * Добавить машину в избранное для конкретного пользователя.
-     * Первичный ключ в таблице favorites — (user_id, car_id),
-     * поэтому при повторном лайке IGNORE просто ничего не сделает.
-     */
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insert(favorite: Favorite)
 
-    /**
-     * Удалить машину из избранного пользователя.
-     */
     @Query(
         """
         DELETE FROM favorites
@@ -30,10 +22,6 @@ interface FavoriteDao {
     )
     suspend fun removeFavorite(userId: Long, carId: Long)
 
-    /**
-     * Наблюдать все избранные машины конкретного пользователя.
-     * Используется в FavoritesActivity.
-     */
     @Query(
         """
         SELECT c.* FROM cars c
@@ -44,10 +32,6 @@ interface FavoriteDao {
     )
     fun observeFavoriteCars(userId: Long): Flow<List<Car>>
 
-    /**
-     * Проверка, находится ли машина в избранном у данного пользователя.
-     * Используется для покраски сердечка на экране машины.
-     */
     @Query(
         """
         SELECT EXISTS(

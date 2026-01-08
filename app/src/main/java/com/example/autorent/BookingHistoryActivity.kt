@@ -32,11 +32,8 @@ class BookingHistoryActivity : AppCompatActivity() {
         findViewById<View>(R.id.btnBack).setOnClickListener {
             finish()
         }
-
-        // Инициализируем DAO один раз
         bookingDao = AppDatabase.get(applicationContext).bookingDao()
 
-        // Адаптер с колбэком удаления
         adapter = BookingHistoryAdapter(
             onDeleteClick = { bookingWithCar ->
                 deleteBookingFromHistory(bookingWithCar)
@@ -53,7 +50,6 @@ class BookingHistoryActivity : AppCompatActivity() {
         val userId = AuthManager.currentUserId(this)
 
         if (userId == null) {
-            // если почему-то попали сюда без логина — истории быть не может
             tvEmptyHistory.visibility = View.VISIBLE
             rvHistory.visibility = View.GONE
             tvEmptyHistory.text = "You have no past bookings.\nLog in to see your history."
@@ -64,8 +60,6 @@ class BookingHistoryActivity : AppCompatActivity() {
         val nowUtc = System.currentTimeMillis()
 
         lifecycleScope.launch {
-            // здесь используется персонифицированный метод DAO:
-            // observePastForUser(userId, nowUtc)
             bookingDao.observePastForUser(userId, nowUtc).collect { list ->
                 if (list.isEmpty()) {
                     tvEmptyHistory.visibility = View.VISIBLE
@@ -82,7 +76,6 @@ class BookingHistoryActivity : AppCompatActivity() {
     private fun deleteBookingFromHistory(item: BookingWithCar) {
         lifecycleScope.launch {
             try {
-                // предполагаем, что BookingWithCar содержит Booking внутри
                 bookingDao.deleteById(item.booking.id)
 
                 Toast.makeText(
@@ -90,8 +83,6 @@ class BookingHistoryActivity : AppCompatActivity() {
                     "Booking removed from history",
                     Toast.LENGTH_SHORT
                 ).show()
-                // Ничего вручную обновлять не нужно: Flow из observePastForUser
-                // сам перешлёт новый список в collect { ... }
             } catch (e: Exception) {
                 Toast.makeText(
                     this@BookingHistoryActivity,

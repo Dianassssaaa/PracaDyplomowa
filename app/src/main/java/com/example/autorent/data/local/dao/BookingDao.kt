@@ -10,16 +10,11 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface BookingDao {
-
-    // --- Вставка / удаление ---
-
     @Insert
     suspend fun insert(booking: Booking): Long
 
     @Query("DELETE FROM bookings WHERE id = :id")
     suspend fun deleteById(id: Long)
-
-    // --- Полная история (глобально, только для отладки / сидов) ---
 
     @Transaction
     @Query(
@@ -39,8 +34,6 @@ interface BookingDao {
     )
     fun observeAllWithCar(): Flow<List<BookingWithCar>>
 
-    // --- Пересечение дат (глобально по всем пользователям, для календаря) ---
-
     @Query(
         """
         SELECT EXISTS(
@@ -52,8 +45,6 @@ interface BookingDao {
     )
     suspend fun hasOverlap(from: Long, to: Long): Boolean
 
-    // --- Кол-во АКТИВНЫХ броней текущего пользователя ---
-
     @Query(
         """
         SELECT COUNT(*) FROM bookings
@@ -62,8 +53,6 @@ interface BookingDao {
         """
     )
     suspend fun countActive(nowUtc: Long, userId: Long): Int
-
-    // --- Последняя АКТИВНАЯ бронь пользователя для экрана Booking ---
 
     @Query(
         """
@@ -75,8 +64,6 @@ interface BookingDao {
         """
     )
     suspend fun getLastActiveBooking(userId: Long, nowUtc: Long): Booking?
-
-    // --- Прошедшие брони пользователя (разовый запрос) ---
 
     @Transaction
     @Query(
@@ -91,8 +78,6 @@ interface BookingDao {
         nowUtc: Long,
         userId: Long
     ): List<BookingWithCar>
-
-    // --- Поиск конкретной брони пользователя (та же машина и те же даты) ---
 
     @Query(
         """
@@ -111,8 +96,6 @@ interface BookingDao {
         endUtc: Long
     ): Booking?
 
-    // --- История прошедших бронирований пользователя (Flow для BookingHistoryActivity) ---
-
     @Transaction
     @Query(
         """
@@ -127,8 +110,6 @@ interface BookingDao {
         userId: Long
     ): Flow<List<BookingWithCar>>
 
-    // То же самое, но с сигнатурой userId первым — именно этот метод
-    // ты сейчас используешь в BookingHistoryActivity
     @Transaction
     @Query(
         """
@@ -142,8 +123,6 @@ interface BookingDao {
         userId: Long,
         nowUtc: Long
     ): Flow<List<BookingWithCar>>
-
-    // --- Брони конкретной машины в диапазоне дат (для календаря доступности) ---
 
     @Query(
         """

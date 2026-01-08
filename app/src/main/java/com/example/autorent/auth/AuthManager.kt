@@ -25,11 +25,6 @@ object AuthManager {
         if (!inited) init(ctx)
     }
 
-    /**
-     * Старый вариант login, который уже используется в проекте.
-     * Логику не ломаем: записываем user_id и очищаем имя/почту,
-     * чтобы не оставались данные от предыдущего пользователя.
-     */
     fun login(ctx: Context, userId: Long) {
         ensure(ctx)
         prefs.edit()
@@ -39,10 +34,6 @@ object AuthManager {
             .apply()
     }
 
-    /**
-     * Новый перегруженный login: сразу сохраняем id + имя + email.
-     * Этот вариант можно использовать после логина/регистрации.
-     */
     fun login(ctx: Context, userId: Long, name: String?, email: String?) {
         ensure(ctx)
         prefs.edit()

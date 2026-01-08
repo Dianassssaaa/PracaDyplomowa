@@ -8,7 +8,6 @@
     android:background="@color/app_bg"
     tools:context=".AccountActivity">
 
-    <!-- Заголовок / приветствие -->
     <TextView
         android:id="@+id/tvGreeting"
         android:layout_width="wrap_content"
@@ -34,7 +33,6 @@
         app:layout_constraintBottom_toBottomOf="@id/tvGreeting"
         app:layout_constraintStart_toEndOf="@id/tvGreeting" />
 
-    <!-- ПРОКРУЧИВАЕМЫЙ КОНТЕНТ С БЛОКАМИ -->
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scrollContent"
         android:layout_width="0dp"
@@ -50,7 +48,6 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- КАРТОЧКА ПРОФИЛЯ -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardProfile"
                 android:layout_width="match_parent"
@@ -68,20 +65,18 @@
                     android:layout_height="wrap_content"
                     android:padding="16dp">
 
-                    <!-- Аватар -->
                     <ImageView
                         android:id="@+id/ivAvatar"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
                         android:padding="8dp"
                         android:src="@drawable/ic_user"
-                        android:tint="@color/grey"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintBottom_toBottomOf="parent"
+                        app:tint="@color/grey"
                         tools:ignore="ContentDescription" />
 
-                    <!-- Имя пользователя -->
                     <TextView
                         android:id="@+id/tvUserName"
                         android:layout_width="0dp"
@@ -97,7 +92,6 @@
                         app:layout_constraintHorizontal_bias="0"
                         app:layout_constraintHorizontal_chainStyle="packed" />
 
-                    <!-- Email -->
                     <TextView
                         android:id="@+id/tvUserEmail"
                         android:layout_width="0dp"
@@ -111,7 +105,6 @@
                         app:layout_constraintTop_toBottomOf="@id/tvUserName"
                         app:layout_constraintEnd_toStartOf="@id/btnEditName" />
 
-                    <!-- Кнопка редактирования имени -->
                     <TextView
                         android:id="@+id/btnEditName"
                         android:layout_width="wrap_content"
@@ -129,7 +122,6 @@
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- КАРТОЧКА НАСТРОЕК / БЕЗОПАСНОСТИ -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardSecurity"
                 android:layout_width="match_parent"
@@ -168,7 +160,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- КАРТОЧКА МОИХ БРОНИРОВАНИЙ -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardBookings"
                 android:layout_width="match_parent"
@@ -224,7 +215,6 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Нижнее меню (Account активен) -->
     <LinearLayout
         android:id="@+id/bottomNav"
         android:layout_width="387dp"
@@ -253,7 +243,7 @@
                 android:layout_height="30dp"
                 android:layout_gravity="center"
                 android:src="@drawable/ic_home"
-                android:tint="@color/bottom_nav_icon_inactive" />
+                app:tint="@color/bottom_nav_icon_inactive" />
         </FrameLayout>
 
         <!-- Search -->
@@ -270,7 +260,7 @@
                 android:layout_height="22dp"
                 android:layout_gravity="center"
                 android:src="@drawable/ic_loupe"
-                android:tint="@color/bottom_nav_icon_inactive" />
+                app:tint="@color/bottom_nav_icon_inactive" />
         </FrameLayout>
 
         <!-- Favorites -->
@@ -287,7 +277,7 @@
                 android:layout_height="22dp"
                 android:layout_gravity="center"
                 android:src="@drawable/ic_heart"
-                android:tint="@color/bottom_nav_icon_inactive" />
+                app:tint="@color/bottom_nav_icon_inactive" />
         </FrameLayout>
 
         <!-- Rentals -->
@@ -304,10 +294,10 @@
                 android:layout_height="22dp"
                 android:layout_gravity="center"
                 android:src="@drawable/ic_booking"
-                android:tint="@color/bottom_nav_icon_inactive" />
+                app:tint="@color/bottom_nav_icon_inactive" />
         </FrameLayout>
 
-        <!-- Account (АКТИВНЫЙ) -->
+        <!-- Account -->
         <FrameLayout
             android:id="@+id/navAccount"
             android:layout_width="0dp"
@@ -322,7 +312,7 @@
                 android:layout_height="22dp"
                 android:layout_gravity="center"
                 android:src="@drawable/ic_user"
-                android:tint="@android:color/black" />
+                app:tint="@android:color/black" />
         </FrameLayout>
     </LinearLayout>
 

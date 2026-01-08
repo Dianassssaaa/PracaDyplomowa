@@ -11,8 +11,6 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface CarDao {
 
-    // --- Основные списки ---
-
     @Query("SELECT * FROM cars WHERE is_active = 1 ORDER BY price_per_day ASC")
     fun observeAllActive(): Flow<List<Car>>
 
@@ -24,9 +22,6 @@ interface CarDao {
     """)
     fun observeInPrice(min: Int, max: Int): Flow<List<Car>>
 
-    // --- Списки для экранов категорий ---
-
-    // All – 10 любых активных машин
     @Query("""
         SELECT * FROM cars
         WHERE is_active = 1
@@ -35,7 +30,6 @@ interface CarDao {
     """)
     fun observeAllLimited(limit: Int = 10): Flow<List<Car>>
 
-    // Конкретная категория (ECONOMY / SEDAN / CROSSOVER / PREMIUM и т.д.)
     @Query("""
         SELECT * FROM cars
         WHERE is_active = 1
@@ -47,8 +41,6 @@ interface CarDao {
         category: String,
         limit: Int = 10
     ): Flow<List<Car>>
-
-    // --- Популярные ---
 
     @Query("""
         SELECT * FROM cars
@@ -79,8 +71,6 @@ interface CarDao {
     """)
     suspend fun fillImageIfEmpty(name: String, imageName: String)
 
-    // --- Сиды / вставки ---
-
     @Query("SELECT COUNT(*) FROM cars")
     suspend fun count(): Int
 
@@ -89,8 +79,6 @@ interface CarDao {
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertIgnore(item: Car): Long
-
-    // --- Доступные в диапазоне дат ---
 
     @Query("""
         SELECT * FROM cars c
@@ -113,8 +101,6 @@ interface CarDao {
     @Query("SELECT * FROM cars WHERE name = :name LIMIT 1")
     suspend fun getByName(name: String): Car?
 
-    // --- Избранные машины ---
-
     @Query("""
         SELECT * FROM cars
         WHERE is_active = 1
@@ -126,7 +112,6 @@ interface CarDao {
     @Query("UPDATE cars SET is_favorite = :isFavorite WHERE id = :id")
     suspend fun setFavorite(id: Long, isFavorite: Boolean)
 
-    // --- Поиск по названию машины ---
     @Query("""
         SELECT * FROM cars
         WHERE is_active = 1
@@ -135,11 +120,9 @@ interface CarDao {
     """)
     fun searchByName(query: String): Flow<List<Car>>
 
-    // --- Обновление машины (для лайков, картинок и т.п.) ---
     @Update
     suspend fun update(car: Car)
 
-    // Для демо-заполнения броней: список всех id машин
     @androidx.room.Query("SELECT id FROM cars")
     suspend fun getAllIds(): List<Long>
 

@@ -45,24 +45,19 @@ class SearchActivity : AppCompatActivity() {
         val favoriteDao = db.favoriteDao()
         val userId = AuthManager.currentUserId(this)
 
-        // ---- адаптер: карточка + лайк ----
         adapter = CarListAdapter(
             onCarClick = { car: Car ->
-                // открыть экран деталей машины
                 CarInfoActivity.start(this, car.id)
             },
             onFavClick = { car: Car ->
-                // клик по сердцу — работаем с таблицей favorites per-user
                 val uid = userId
                 if (uid == null) {
                     showAutoRentToast("Please log in to use Favorites")
                 } else {
                     lifecycleScope.launch(Dispatchers.IO) {
                         if (car.isFavorite) {
-                            // уже в избранном → удалить
                             favoriteDao.removeFavorite(uid, car.id)
                         } else {
-                            // добавить в избранное
                             favoriteDao.insert(
                                 Favorite(
                                     userId = uid,
@@ -70,7 +65,6 @@ class SearchActivity : AppCompatActivity() {
                                 )
                             )
                         }
-                        // UI сам обновится, потому что ниже мы слушаем observeFavoriteCars(...)
                     }
                 }
             }
@@ -88,7 +82,6 @@ class SearchActivity : AppCompatActivity() {
             override fun afterTextChanged(s: Editable?) {
                 val query = s?.toString()?.trim().orEmpty()
 
-                // отменяем прошлый поиск
                 searchJob?.cancel()
 
                 if (query.isBlank()) {
@@ -104,7 +97,6 @@ class SearchActivity : AppCompatActivity() {
                 // новый поиск
                 searchJob = lifecycleScope.launch {
                     if (userId == null) {
-                        // пользователь не залогинен — просто поиск без учёта избранного
                         carDao.searchByName(query).collectLatest { cars ->
                             val uiList = cars.map { car ->
                                 car.copy(isFavorite = false)
@@ -116,7 +108,6 @@ class SearchActivity : AppCompatActivity() {
                             if (empty) tvEmpty.text = "No cars found"
                         }
                     } else {
-                        // залогинен — комбинируем поиск + список избранного пользователя
                         combine(
                             carDao.searchByName(query),
                             favoriteDao.observeFavoriteCars(userId)
@@ -146,7 +137,6 @@ class SearchActivity : AppCompatActivity() {
         })
     }
 
-    // ---------- нижнее меню как на других экранах ----------
     private fun setupBottomNav() {
         // Home → главная
         findViewById<View>(R.id.navHome).setOnClickListener {

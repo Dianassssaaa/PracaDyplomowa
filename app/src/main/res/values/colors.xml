@@ -6,15 +6,9 @@
     <color name="gray">#FF808080</color>
     <color name="blue">#59CBE8</color>
     <color name="grey">#2D3436</color>
-
     <color name="slider_track_active">#59CBE8</color>
     <color name="slider_track_inactive">#40FFFFFF</color>
-
-    <!-- НЕАКТИВНЫЕ иконки нижнего меню -->
     <color name="bottom_nav_icon_inactive">#7E838F</color>
-
-    <!-- АКТИВНОЕ сердечко / иконка -->
     <color name="bottom_nav_icon_active">#F21111</color>
-
     <color name="bottom_nav_bg">#191B22</color>
 </resources>

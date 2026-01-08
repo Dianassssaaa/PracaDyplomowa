@@ -55,11 +55,9 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation("com.google.android.material:material:1.12.0")
 
-    // UI utils
     implementation("androidx.recyclerview:recyclerview:1.3.2")
     implementation("io.coil-kt:coil:2.6.0")
 
-    // --- Room (SQLite) с явными версиями ---
     val roomVersion = "2.6.1"
     implementation("androidx.room:room-runtime:$roomVersion")
     implementation("androidx.room:room-ktx:$roomVersion")
@@ -71,7 +69,6 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
 }
 
-// Генерация схем Room
 ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
     arg("room.generateKotlin", "true")

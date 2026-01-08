@@ -35,7 +35,6 @@ class LogInActivity : AppCompatActivity() {
     private lateinit var loginBtn: Button
     private lateinit var linkTv: TextView
 
-    // элементы для глаза
     private lateinit var togglePasswordContainer: View
     private lateinit var togglePasswordIcon: ImageView
     private var isPasswordVisible = false
@@ -52,7 +51,6 @@ class LogInActivity : AppCompatActivity() {
             insets
         }
 
-        // Инициализируем AuthManager
         AuthManager.init(this)
 
         // -------- IDs ----------
@@ -61,44 +59,37 @@ class LogInActivity : AppCompatActivity() {
         loginBtn = findViewById(R.id.LogIn_2)
         linkTv   = findViewById(R.id.link_create_from_login)
 
-        // контейнер и иконка глаза (из layout’а)
         togglePasswordContainer = findViewById(R.id.btnTogglePassword)
         togglePasswordIcon      = findViewById(R.id.ivTogglePassword)
 
-        // по умолчанию пароль скрыт
         passEt.transformationMethod = PasswordTransformationMethod.getInstance()
         passEt.setSelection(passEt.text?.length ?: 0)
         togglePasswordIcon.setImageResource(R.drawable.ic_hide)
 
-        // обработчик клика по большой зоне с глазом
         togglePasswordContainer.setOnClickListener {
             val selection = passEt.text?.length ?: 0
             isPasswordVisible = !isPasswordVisible
 
             if (isPasswordVisible) {
-                passEt.transformationMethod = null              // показать
+                passEt.transformationMethod = null
                 togglePasswordIcon.setImageResource(R.drawable.ic_show)
             } else {
                 passEt.transformationMethod =
-                    PasswordTransformationMethod.getInstance()  // скрыть
+                    PasswordTransformationMethod.getInstance()
                 togglePasswordIcon.setImageResource(R.drawable.ic_hide)
             }
             passEt.setSelection(selection)
         }
 
-        // Убираем ошибки при вводе
         emailEt.addTextChangedListener { emailEt.error = null }
         passEt.addTextChangedListener  { passEt.error = null }
 
-        // Кликабельная "Create one"
         makeCreateOneLink(linkTv)
 
-        // Кнопка "Log in"
         loginBtn.setOnClickListener {
             if (validateLogin()) doLogin()
         }
 
-        // Нажатие Done на клавиатуре
         passEt.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_DONE) {
                 loginBtn.performClick(); true
@@ -106,7 +97,6 @@ class LogInActivity : AppCompatActivity() {
         }
     }
 
-    /** Проверка перед логином */
     private fun validateLogin(): Boolean {
         val email = emailEt.text.toString().trim()
         val pass  = passEt.text.toString()
@@ -128,7 +118,6 @@ class LogInActivity : AppCompatActivity() {
         return ok
     }
 
-    /** Поиск пользователя + логин */
     private fun doLogin() {
         val email = emailEt.text.toString().trim()
         val pass  = passEt.text.toString()
@@ -149,7 +138,6 @@ class LogInActivity : AppCompatActivity() {
                     return@launch
                 }
 
-                // Сравнение с SHA-256
                 val ok = (user.passwordHash == sha256(pass))
 
                 withContext(Dispatchers.Main) {
@@ -187,7 +175,6 @@ class LogInActivity : AppCompatActivity() {
         }
     }
 
-    /** Плавный переход на главную */
     private fun goToMain() {
         val intent = Intent(this, MainPageActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
@@ -197,7 +184,6 @@ class LogInActivity : AppCompatActivity() {
         finish()
     }
 
-    /** Оформляем и подключаем ссылку "Create one" */
     private fun makeCreateOneLink(tv: TextView) {
         val full = tv.text.toString()
         val part = "Create one"
@@ -207,7 +193,6 @@ class LogInActivity : AppCompatActivity() {
             val end = start + part.length
             val span = SpannableString(full)
 
-            // подчёркивание и синий цвет только на "Create one"
             span.setSpan(
                 UnderlineSpan(),
                 start,
@@ -226,15 +211,12 @@ class LogInActivity : AppCompatActivity() {
             tv.text = span
         }
 
-        // клик по ВСЕМУ TextView ведёт на CreateActivity
         tv.isClickable = true
         tv.setOnClickListener {
             startActivity(Intent(this@LogInActivity, CreateActivity::class.java))
             overridePendingTransition(R.anim.fade_in, R.anim.fade_out)
         }
     }
-
-    /** SHA-256 */
     private fun sha256(text: String): String {
         val md = MessageDigest.getInstance("SHA-256")
         val bytes = md.digest(text.toByteArray(Charsets.UTF_8))

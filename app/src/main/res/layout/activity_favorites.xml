@@ -45,7 +45,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
 
-    <!-- Нижнее меню, как на главной, но сердце активное -->
     <LinearLayout
         android:id="@+id/bottomNav"
         android:layout_width="387dp"
@@ -95,7 +94,7 @@
                 android:tint="@color/bottom_nav_icon_inactive"/>
         </FrameLayout>
 
-        <!-- Favorites (АКТИВНЫЙ) -->
+        <!-- Favorites -->
         <FrameLayout
             android:id="@+id/navFavorites"
             android:layout_width="0dp"

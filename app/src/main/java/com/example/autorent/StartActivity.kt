@@ -22,11 +22,9 @@ class StartActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Рисуем контент под статус-баром (чтобы картинка была прямо от верха экрана)
         enableEdgeToEdge()
         setContentView(R.layout.activity_start)
 
-        // Не добавляем паддинг сверху, только слева/справа/снизу
         val root = findViewById<View>(android.R.id.content)
         ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
             val sb = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -34,18 +32,14 @@ class StartActivity : AppCompatActivity() {
             insets
         }
 
-        // Статус-бар прозрачный, чтобы сверху была видна картинка
         window.statusBarColor = Color.TRANSPARENT
-        // Навигейшн-бар под общий светлый фон
         window.navigationBarColor = ContextCompat.getColor(this, R.color.app_bg)
 
-        // 🔹 Переход на LogIn — плавный fade
         findViewById<MaterialButton>(R.id.btnLogin).setOnClickListener {
             startActivity(Intent(this, LogInActivity::class.java))
             overridePendingTransition(R.anim.fade_in, R.anim.fade_out)
         }
 
-        // 🔹 Кликабельная часть "Create one"
         val tv = findViewById<TextView>(R.id.tvCreateAccount)
         val fullText = tv.text.toString()
         val clickablePart = "Create one"
@@ -66,7 +60,7 @@ class StartActivity : AppCompatActivity() {
                     ds.isUnderlineText = true
                     ds.color = ContextCompat.getColor(
                         this@StartActivity,
-                        R.color.slider_track_active   // твой голубой акцент
+                        R.color.slider_track_active
                     )
                 }
             }
@@ -78,7 +72,6 @@ class StartActivity : AppCompatActivity() {
         }
     }
 
-    // 🔹 Когда закрываем стартовый экран — тоже плавный fade
     override fun finish() {
         super.finish()
         overridePendingTransition(R.anim.fade_in, R.anim.fade_out)

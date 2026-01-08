@@ -57,11 +57,9 @@ class CreateActivity : AppCompatActivity() {
         policyCb  = findViewById(R.id.policy_cb)
         createBtn = findViewById(R.id.create_btn)
 
-        // глаз
         togglePasswordContainer = findViewById(R.id.btnTogglePassword)
         togglePasswordIcon      = findViewById(R.id.ivTogglePassword)
 
-        // по умолчанию пароль скрыт
         passEt.transformationMethod = PasswordTransformationMethod.getInstance()
         passEt.setSelection(passEt.text?.length ?: 0)
         togglePasswordIcon?.setImageResource(R.drawable.ic_hide)
@@ -70,17 +68,14 @@ class CreateActivity : AppCompatActivity() {
             togglePasswordVisibility()
         }
 
-        // очищаем ошибки при вводе
         nameEt.addTextChangedListener  { nameEt.error = null }
         emailEt.addTextChangedListener { emailEt.error = null }
         passEt.addTextChangedListener  { passEt.error = null }
 
-        // кнопка "Create account"
         createBtn.setOnClickListener {
             if (validateForm()) createAccount()
         }
 
-        // Done на клавиатуре = создать
         passEt.setOnEditorActionListener { _, id, _ ->
             if (id == EditorInfo.IME_ACTION_DONE) {
                 createBtn.performClick()
@@ -103,7 +98,6 @@ class CreateActivity : AppCompatActivity() {
         passEt.setSelection(selection)
     }
 
-    /** Валидация формы */
     private fun validateForm(): Boolean {
         val name  = nameEt.text.toString().trim()
         val email = emailEt.text.toString().trim()
@@ -124,12 +118,10 @@ class CreateActivity : AppCompatActivity() {
             if (ok) emailEt.requestFocus(); ok = false
         }
 
-        // запрещаем пустой/из одних пробелов пароль
         if (passTrimmed.isEmpty()) {
             passEt.error = "Password cannot be empty or spaces only"
             if (ok) passEt.requestFocus(); ok = false
         } else if (pass.length < 6) {
-            // длина в целом (может смешивать буквы/цифры/пробелы, но не только пробелы)
             passEt.error = "Min 6 characters"
             if (ok) passEt.requestFocus(); ok = false
         }
@@ -142,7 +134,6 @@ class CreateActivity : AppCompatActivity() {
         return ok
     }
 
-    /** Создание пользователя и переход на главный экран */
     private fun createAccount() {
         val name  = nameEt.text.toString().trim()
         val email = emailEt.text.toString().trim()
@@ -166,7 +157,6 @@ class CreateActivity : AppCompatActivity() {
                     return@launch
                 }
 
-                // Создаём пользователя с SHA-256 пароля
                 val newUser = User(
                     name = name,
                     email = email,
@@ -175,7 +165,6 @@ class CreateActivity : AppCompatActivity() {
                 val newId = userDao.insert(newUser)
 
                 withContext(Dispatchers.Main) {
-                    // логиним сразу
                     AuthManager.login(
                         this@CreateActivity,
                         newId,
@@ -205,7 +194,6 @@ class CreateActivity : AppCompatActivity() {
         }
     }
 
-    /** Переход на главную */
     private fun goToMain() {
         val intent = Intent(this, MainPageActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
@@ -215,7 +203,6 @@ class CreateActivity : AppCompatActivity() {
         finish()
     }
 
-    /** SHA-256 */
     private fun sha256(text: String): String {
         val md = MessageDigest.getInstance("SHA-256")
         val bytes = md.digest(text.toByteArray(Charsets.UTF_8))

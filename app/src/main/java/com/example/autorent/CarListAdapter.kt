@@ -50,19 +50,16 @@ class CarListAdapter(
                 ivPhoto.setImageDrawable(null)
             }
 
-            // цвет сердечка по isFavorite
             val ctx = itemView.context
             val activeColor = ContextCompat.getColor(ctx, R.color.bottom_nav_icon_active)   // красный
             val inactiveColor = ContextCompat.getColor(ctx, R.color.bottom_nav_icon_inactive)
 
             ivFav.setColorFilter(if (car.isFavorite) activeColor else inactiveColor)
 
-            // клик по всей карточке → детали авто
             itemView.setOnClickListener {
                 onCarClick(car)
             }
 
-            // клик по сердечку → избранное
             ivFav.setOnClickListener {
                 onFavClick(car)
             }

@@ -15,11 +15,9 @@ class CarsViewModel(app: Application) : AndroidViewModel(app) {
 
     private val dao = (app as AutoRentApp).db.carDao()
 
-    // Диапазон цены (мин..макс) — строго типизируем Pair<Float, Float>
     private val priceRange: MutableStateFlow<Pair<Float, Float>> =
         MutableStateFlow(0f to 500f)
 
-    // Публичный поток списка машин с фильтром по цене
     val cars: StateFlow<List<Car>> =
         combine(
             dao.observeAllActive(),        // Flow<List<Car>>
@@ -33,7 +31,6 @@ class CarsViewModel(app: Application) : AndroidViewModel(app) {
             initialValue = emptyList()
         )
 
-    // Вызываешь из Activity при движении ползунка
     fun setPrice(min: Float, max: Float) {
         priceRange.value = min to max
     }

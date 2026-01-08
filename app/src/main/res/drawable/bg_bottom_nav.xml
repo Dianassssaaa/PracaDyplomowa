@@ -2,10 +2,7 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
 
-    <!-- Цвет фона нижнего меню -->
     <solid android:color="@color/bottom_nav_bg" />
-    <!-- или конкретный: android:color="#191B22" -->
 
-    <!-- Скругление углов: радиус > половины высоты бара -->
     <corners android:radius="120dp" />
 </shape>
